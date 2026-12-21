@@ -1,0 +1,19 @@
+.figure {
+  max-width: 480px;
+  margin-top: 32px;
+}
+
+.figure img {
+  width: 100%;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.5em;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.4;
+  font-weight: 600;
+}

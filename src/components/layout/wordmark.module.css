@@ -1,0 +1,20 @@
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  flex: 0 0 auto;
+}
+
+.wordmark img {
+  width: 116px;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .wordmark img {
+    width: 152px;
+  }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .wordmark img { width: 128px; }
+}

@@ -1,0 +1,72 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  margin-bottom: calc(-1 * var(--header-height));
+  color: var(--canvas);
+  transition: background 250ms;
+}
+.scrolled, .open { background: var(--night); }
+.inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(241 240 231 / 16%);
+}
+.toggle, .navLink, .contact {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  gap: 14px;
+  transition: color 180ms, background 180ms, border-color 180ms;
+}
+.bars { display: grid; gap: 6px; width: 22px; }
+.bars > span {
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--duration) var(--ease);
+}
+.open .bars > span:first-child { transform: translateY(3.75px) rotate(45deg); }
+.open .bars > span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.nav { display: none; }
+.navOpen {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  position: absolute;
+  inset: 100% 0 auto;
+  background: var(--night);
+  padding: 18px 24px 36px;
+  max-height: calc(100dvh - var(--header-height));
+  overflow: auto;
+  border-bottom: 1px solid var(--rule-dark);
+}
+.navLink:hover, .navLink[aria-current] { color: var(--lime); }
+.contact {
+  border-radius: 40px;
+  padding: 0 20px;
+  border: 1px solid rgb(241 240 231 / 62%);
+  background: rgb(6 24 19 / 34%);
+}
+.contact:hover { color: var(--night); background: var(--lime); border-color: var(--lime); }
+@media (max-width: 900px) {
+  .navLink { font-size: 24px; min-height: 58px; width: 100%; }
+  .contact { margin-top: 20px; }
+}
+@media (min-width: 901px) {
+  .toggle { display: none; }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: clamp(16px,2.4vw,40px);
+    padding-right: 152px;
+  }
+  .contact { position: absolute; right: 0; min-height: 46px; gap: 20px; }
+  .inner { position: relative; }
+}

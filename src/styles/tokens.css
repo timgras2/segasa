@@ -1,0 +1,86 @@
+/* Segasa Design System 1.1 — authoritative brand tokens.
+   Source: Brand system/Segasa-Website-Assets-v1.1/tokens.json */
+
+:root {
+  /* Palette */
+  --night: var(--forest);
+  --lime: var(--growth);
+  --forest: #142a25;
+  --growth: #b8da86;
+  --canvas: #f1f0e7;
+  --sage: #758b82;
+  --black: #000000;
+  --white: #ffffff;
+
+  /* Derived surfaces */
+  --ink-muted: #4b6056;
+  --text-on-dark: #cbd3c6;
+  --rule: color-mix(in srgb, var(--forest) 18%, transparent);
+  --rule-dark: color-mix(in srgb, var(--canvas) 22%, transparent);
+  --surface: color-mix(in srgb, var(--forest) 3%, var(--canvas));
+  --surface-dark: color-mix(in srgb, var(--canvas) 4%, var(--forest));
+
+  /* Layout — 8px base grid */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --space-9: 72px;
+  --space-10: 80px;
+  --space-11: 88px;
+  --space-12: 96px;
+  --space-13: 104px;
+  --space-14: 112px;
+  --space-16: 128px;
+
+  --content-width: 1200px;
+  --gutter: 24px;
+  --section-space: 96px;
+  --radius: 8px;
+  --header-height: 80px;
+
+  /* Typography — Plus Jakarta Sans, from brand book */
+  --font-body: var(--font-jakarta), sans-serif;
+
+  /* Type scale: weight / size / line-height */
+  --text-h1-weight: 700;
+  --text-h1-size: 56px;
+  --text-h1-line: 64px;
+  --text-h2-weight: 600;
+  --text-h2-size: 40px;
+  --text-h2-line: 48px;
+  --text-h3-weight: 600;
+  --text-h3-size: 28px;
+  --text-h3-line: 36px;
+  --text-body-weight: 400;
+  --text-body-size: 16px;
+  --text-body-line: 24px;
+  --text-caption-weight: 400;
+  --text-caption-size: 14px;
+  --text-caption-line: 20px;
+  --text-label-weight: 500;
+  --text-label-size: 12px;
+  --text-label-line: 16px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 140ms;
+  --duration: 200ms;
+  --duration-slow: 320ms;
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-growth: var(--growth);
+  --color-canvas: var(--canvas);
+  --color-sage: var(--sage);
+  --color-ink-muted: var(--ink-muted);
+  --color-text-on-dark: var(--text-on-dark);
+  --font-sans: var(--font-jakarta);
+  --radius-brand: var(--radius);
+}

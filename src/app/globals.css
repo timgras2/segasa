@@ -1,0 +1,269 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--forest);
+    font-family: var(--font-body);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+    font-weight: var(--text-body-weight);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    font-weight: var(--text-h2-weight);
+  }
+
+  h1 {
+    font-size: var(--text-h1-size);
+    line-height: var(--text-h1-line);
+    font-weight: var(--text-h1-weight);
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(36px, 3.8vw, 66px);
+    line-height: 1.12;
+    word-spacing: .05em;
+    letter-spacing: -.045em;
+  }
+
+  :is(h1, h2) em {
+    font-style: normal;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: -.045em;
+  }
+
+  h3 {
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line);
+    font-weight: var(--text-h3-weight);
+    letter-spacing: -0.01em;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::selection {
+    color: var(--forest);
+    background: var(--growth);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ---- Shared layout primitives ---- */
+
+.container {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: var(--space-2);
+  left: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--growth);
+  color: var(--forest);
+  transform: translateY(-200%);
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  transition: transform var(--duration) var(--ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---- Shared type primitives ---- */
+
+.eyebrow {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: clamp(10px, .85vw, 13px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.eyebrow::before {
+  content: "";
+  background: currentColor;
+  width: 34px;
+  height: 1px;
+  flex: none;
+}
+.eyebrow--dark { color: var(--lime); }
+
+.prose {
+  color: var(--ink-muted);
+  max-width: 65ch;
+}
+
+.prose p + p {
+  margin-top: var(--space-3);
+}
+
+.prose--dark {
+  color: var(--text-on-dark);
+}
+
+/* ---- Cross-document view transitions (progressive enhancement, no JS) ----
+   Chrome/Edge 126+ cross-fade page navigations; other browsers ignore this.
+   Gated behind no-preference so reduced-motion users never get transitions. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* ---- Responsive type scale ---- */
+
+@media (max-width: 767px) {
+  h1 {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  h3 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --header-height: 84px;
+  }
+  .container {
+    width: 90%;
+  }
+  .section {
+    padding-block: var(--space-10);
+  }
+  h1 {
+    font-size: 48px;
+    line-height: 56px;
+  }
+  h2 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: clamp(88px, 7.25vw, 112px);
+  }
+  .container {
+    width: min(var(--content-width), 86%);
+  }
+  .section {
+    padding-block: var(--section-space);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+

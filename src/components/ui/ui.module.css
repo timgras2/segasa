@@ -1,0 +1,104 @@
+/* Action link — shared button/link styles */
+.action {
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: 13px var(--space-3);
+  border: 1px solid transparent;
+  border-radius: 48px;
+  font-size: 15px;
+  line-height: var(--text-caption-line);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.primary {
+  background: var(--lime);
+  color: var(--forest);
+}
+
+.primary:hover {
+  background: color-mix(in srgb, var(--lime) 68%, var(--canvas));
+}
+
+.light {
+  background: var(--forest);
+  color: var(--canvas);
+}
+
+.light:hover {
+  background: color-mix(in srgb, var(--forest) 85%, var(--sage));
+}
+
+.outline {
+  border-color: var(--rule);
+  color: var(--forest);
+}
+
+.outline:hover {
+  border-color: var(--forest);
+}
+
+.text {
+  padding-inline: 0;
+  gap: var(--space-2);
+  border-radius: 0;
+  justify-content: flex-start;
+  min-height: 44px;
+}
+
+.text > span {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color var(--duration-fast) var(--ease);
+}
+
+.text:hover > span {
+  text-decoration-color: currentColor;
+}
+
+/* Arrow icon */
+.arrow {
+  flex-shrink: 0;
+  transition: transform var(--duration) var(--ease);
+}
+
+.arrowRight {
+  transform: rotate(0deg);
+}
+
+.arrowUpRight {
+  transform: rotate(-45deg);
+}
+
+.arrowDown {
+  transform: rotate(90deg);
+}
+
+.action:hover .arrowRight {
+  transform: translateX(3px);
+}
+
+.action:hover .arrowUpRight {
+  transform: translate(2px, -2px) rotate(-45deg);
+}
+
+.action:hover .arrowDown {
+  transform: translateY(3px) rotate(90deg);
+}
+
+.text:hover .arrowRight {
+  transform: translateX(3px);
+}
+
+.text:hover .arrowUpRight {
+  transform: translate(2px, -2px) rotate(-45deg);
+}

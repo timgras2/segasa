@@ -1,0 +1,105 @@
+.list {
+  color: inherit;
+  font: inherit;
+  border-top: 2px solid currentColor;
+}
+
+.item {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2vw, 1.5rem) 0;
+  cursor: pointer;
+  list-style: none;
+  color: inherit;
+  font: inherit;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::marker {
+  content: "";
+}
+
+.summary:hover .title {
+  opacity: 0.75;
+}
+
+.summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.25rem;
+}
+
+.indicator {
+  position: relative;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.indicator::before,
+.indicator::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.indicator::after {
+  transform: translateY(-50%) rotate(90deg);
+  transition: transform 160ms ease;
+}
+
+.item[open] .indicator::after {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+.title {
+  font-size: clamp(1.25rem, 1rem + 1.25vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: opacity 160ms ease;
+}
+
+.body {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  padding: 0 0 clamp(1.75rem, 3vw, 2rem) 2rem;
+}
+
+.description {
+  margin: 0;
+  max-width: 60ch;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.outcome {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-top: clamp(0.75rem, 2vw, 1rem);
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  max-width: 60ch;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  line-height: 1.55;
+}
+
+.outcomeLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}

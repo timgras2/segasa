@@ -1,0 +1,31 @@
+.section {
+  background: var(--night);
+  color: var(--canvas);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.section h2 { margin: 28px 0; font-size: clamp(36px, 5vw, 80px); line-height: 1.1; max-width: 17ch; }
+.section em { color: var(--lime); white-space: nowrap; }
+.description { max-width: min(52vw, 530px); color: var(--text-on-dark); font-size: 18px; line-height: 1.6; }
+.actions, .email, .copy { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.actions { margin-top: 36px; }
+.email {
+  border-bottom: 1px solid var(--sage);
+  font-size: clamp(20px, 2.2vw, 36px);
+  line-height: 1.6;
+  letter-spacing: -.04em;
+}
+.email svg { width: 1em; }
+.copy { position: relative; }
+.copy span { position: absolute; top: 100%; right: 0; width: 195px; text-align: right; font-size: 13px; }
+.copy button { border-radius: 50%; border: 1px solid var(--rule-dark); width: 44px; height: 44px; display: grid; place-items: center; }
+.copy button:hover, .email:hover { color: var(--lime); border-color: var(--lime); }
+@media (max-width: 767px) {
+  .email { gap: 8px; }
+  .description { max-width: 100%; font-size: 16px; }
+  .actions { gap: 12px; }
+  .copy span { width: 184px; line-height: 20px; }
+}
